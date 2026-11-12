@@ -11,6 +11,7 @@ import com.rinne.shared.network.model.scopes.NetworkScope
 import com.rinne.shared.network.model.tags.NetworkTag
 import com.rinne.shared.network.model.tags.NetworkTagItem
 import com.rinne.shared.network.model.tasks.NetworkTask
+import com.rinne.shared.network.model.tasks.NetworkTaskFilter
 import com.rinne.shared.network.model.tasks.NetworkTaskFolder
 import com.rinne.shared.network.model.tasks.NetworkTaskStatus
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -46,6 +47,9 @@ enum class AccessType(
     @SerialName("tasks") Tasks(listOf(NetworkTask.SyncType), NetworkTaskFolder.SyncType),
     @SerialName("task_folders") TaskFolders(listOf(NetworkTaskFolder.SyncType), NetworkTaskFolder.SyncType),
     @SerialName("task_statuses") TaskStatuses(listOf(NetworkTaskStatus.SyncType)),
+
+    /** Saved task filters (filter presets). */
+    @SerialName("task_filters") TaskFilters(listOf(NetworkTaskFilter.SyncType)),
     @SerialName("scopes") Scopes(listOf(NetworkScope.SyncType)),
 
     /** Tagging an item also needs [AccessLevel.Write] on the item's type. */

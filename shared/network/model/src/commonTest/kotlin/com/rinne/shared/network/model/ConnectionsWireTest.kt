@@ -12,6 +12,7 @@ import com.rinne.shared.network.model.connections.NetworkUndoConflictChange
 import com.rinne.shared.network.model.connections.TypeAccess
 import com.rinne.shared.network.model.error.NetworkApiError
 import com.rinne.shared.network.model.notes.NetworkNote
+import com.rinne.shared.network.model.tasks.NetworkTaskFilter
 import com.rinne.shared.network.model.tasks.NetworkTaskFolder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -31,7 +32,7 @@ class ConnectionsWireTest {
     fun `the access types have the wire names of the design`() {
         assertEquals(
             listOf(
-                "notes", "note_folders", "tasks", "task_folders", "task_statuses", "scopes", "tags",
+                "notes", "note_folders", "tasks", "task_folders", "task_statuses", "task_filters", "scopes", "tags",
                 "calendars", "calendar_events", "calendar_templates", "attachments",
             ),
             AccessType.entries.map { it.wireName },
@@ -47,6 +48,8 @@ class ConnectionsWireTest {
         assertEquals(syncTypes.size, syncTypes.toSet().size)
         assertEquals(AccessType.Tags, AccessType.ofSyncType("tag_item"))
         assertEquals(AccessType.Notes, AccessType.ofSyncType(NetworkNote.SyncType))
+        assertEquals(AccessType.TaskFilters, AccessType.ofSyncType(NetworkTaskFilter.SyncType))
+        assertNull(AccessType.ofSyncType("book"))
     }
 
     @Test
@@ -55,6 +58,8 @@ class ConnectionsWireTest {
         assertEquals(NetworkTaskFolder.SyncType, AccessType.Tasks.containerType)
         assertFalse(AccessType.Scopes.hasContainers)
         assertTrue(AccessType.CalendarEvents.hasContainers)
+        assertFalse(AccessType.TaskFilters.hasContainers)
+        assertEquals(AccessLevel.Delete, AccessType.TaskFilters.maxLevel)
     }
 
     @Test
