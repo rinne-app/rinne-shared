@@ -33,7 +33,8 @@ class ConnectionsWireTest {
         assertEquals(
             listOf(
                 "notes", "note_folders", "tasks", "task_folders", "task_statuses", "task_filters", "scopes", "tags",
-                "calendars", "calendar_events", "calendar_templates", "attachments",
+                "calendars", "calendar_events", "calendar_templates", "attachments", "note_comments",
+                "memorizer_folders", "memorizer_sets", "memorizer_cards", "memorizer_reviews",
             ),
             AccessType.entries.map { it.wireName },
         )
@@ -50,6 +51,21 @@ class ConnectionsWireTest {
         assertEquals(AccessType.Notes, AccessType.ofSyncType(NetworkNote.SyncType))
         assertEquals(AccessType.TaskFilters, AccessType.ofSyncType(NetworkTaskFilter.SyncType))
         assertNull(AccessType.ofSyncType("book"))
+        assertEquals(AccessType.NoteComments, AccessType.ofSyncType("note_comment"))
+        assertEquals(AccessType.MemorizerCards, AccessType.ofSyncType("memorizer_card"))
+        // Account settings, not content: no access type.
+        assertNull(AccessType.ofSyncType("memorizer_account_settings"))
+    }
+
+    @Test
+    fun `memorizer reviews are read only and the memorizer types are narrowed by folder`() {
+        assertEquals(AccessLevel.Read, AccessType.MemorizerReviews.maxLevel)
+        assertEquals(AccessLevel.Delete, AccessType.MemorizerCards.maxLevel)
+        assertEquals(AccessLevel.Delete, AccessType.NoteComments.maxLevel)
+        assertEquals("note_folder", AccessType.NoteComments.containerType)
+        listOf(AccessType.MemorizerFolders, AccessType.MemorizerSets, AccessType.MemorizerCards, AccessType.MemorizerReviews).forEach {
+            assertEquals("memorizer_folder", it.containerType)
+        }
     }
 
     @Test
