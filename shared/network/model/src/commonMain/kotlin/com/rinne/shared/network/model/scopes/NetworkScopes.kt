@@ -57,6 +57,12 @@ data class NetworkScopeItem(
 
         /** A task folder. */
         const val AppTasks = "tasks"
+
+        /** A folder of books. */
+        const val AppBooks = "books"
+
+        /** A folder of Memorizer sets. */
+        const val AppMemorizer = "memorizer"
     }
 }
 
