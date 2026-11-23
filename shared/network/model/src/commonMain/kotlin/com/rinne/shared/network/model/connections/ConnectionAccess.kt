@@ -5,6 +5,12 @@ import com.rinne.shared.network.model.calendar.NetworkCalendar
 import com.rinne.shared.network.model.calendar.NetworkCalendarEvent
 import com.rinne.shared.network.model.calendar.NetworkCalendarTemplate
 import com.rinne.shared.network.model.calendar.NetworkCalendarTemplateEvent
+import com.rinne.shared.network.model.comments.NetworkNoteComment
+import com.rinne.shared.network.model.comments.NetworkNoteCommentThread
+import com.rinne.shared.network.model.memorizer.NetworkMemorizerCard
+import com.rinne.shared.network.model.memorizer.NetworkMemorizerFolder
+import com.rinne.shared.network.model.memorizer.NetworkMemorizerReview
+import com.rinne.shared.network.model.memorizer.NetworkMemorizerSet
 import com.rinne.shared.network.model.notes.NetworkNote
 import com.rinne.shared.network.model.notes.NetworkNoteFolder
 import com.rinne.shared.network.model.scopes.NetworkScope
@@ -62,6 +68,31 @@ enum class AccessType(
 
     /** Metadata and a download link; the container is the owning note's folder. */
     @SerialName("attachments") Attachments(listOf(NetworkAttachment.SyncType), NetworkNoteFolder.SyncType, AccessLevel.Read),
+
+    /** Comment threads on notes and their comments; the container is the commented note's folder. */
+    @SerialName("note_comments") NoteComments(
+        listOf(NetworkNoteCommentThread.SyncType, NetworkNoteComment.SyncType),
+        NetworkNoteFolder.SyncType,
+    ),
+
+    /** Memorizer folders are flat: a selected folder is visible itself (there is nothing below it but sets). */
+    @SerialName("memorizer_folders") MemorizerFolders(listOf(NetworkMemorizerFolder.SyncType), NetworkMemorizerFolder.SyncType),
+
+    /** Sets of cards; the container is the set's folder (a set in no folder is at the top level, "Unsorted"). */
+    @SerialName("memorizer_sets") MemorizerSets(listOf(NetworkMemorizerSet.SyncType), NetworkMemorizerFolder.SyncType),
+
+    /** Cards; the container is their set's folder. */
+    @SerialName("memorizer_cards") MemorizerCards(listOf(NetworkMemorizerCard.SyncType), NetworkMemorizerFolder.SyncType),
+
+    /**
+     * The review log (what practice recorded), **read only**: written entries would change the cards'
+     * schedules. The container is the card's set's folder.
+     */
+    @SerialName("memorizer_reviews") MemorizerReviews(
+        listOf(NetworkMemorizerReview.SyncType),
+        NetworkMemorizerFolder.SyncType,
+        AccessLevel.Read,
+    ),
     ;
 
     val hasContainers: Boolean get() = containerType != null
