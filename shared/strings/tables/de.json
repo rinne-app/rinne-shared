@@ -2576,7 +2576,16 @@
     "connectionsNotFoundTitle": "Verbindung nicht gefunden",
     "connectionsNotFoundMessage": "Sie wurde widerrufen, vielleicht auf einem anderen Gerät.",
     "connectionsActivityNotFoundTitle": "Kann nicht rückgängig gemacht werden",
-    "connectionsActivityNotFoundMessage": "Diese Änderung wird nicht mehr aufbewahrt oder wurde schon rückgängig gemacht.",
+    "connectionsActivityNotFoundMessage": "Änderungen werden 90 Tage aufbewahrt; diese ist nicht mehr da.",
+    "connectionsAlreadyUndoneTitle": "Schon rückgängig gemacht",
+    "connectionsAlreadyUndoneMessage": "Diese Änderung wurde schon rückgängig gemacht, vielleicht in einem anderen Fenster oder auf einem anderen Gerät.",
+    "connectionsNotUndoableTitle": "Rückgängig machen nicht möglich",
+    "connectionsNotUndoableMessage": "Dieser Eintrag ist selbst ein Rückgängigmachen.",
+    "connectionsUndoUnavailableTitle": "Noch nicht rückgängig zu machen",
+    "connectionsUndoUnavailableMessage": "Änderungen an dieser Art von Element lassen sich noch nicht rückgängig machen.",
+    "connectionsUndoGoneTitle": "Element existiert nicht mehr",
+    "connectionsUndoGoneMessage": "Gelöschte Elemente werden 30 Tage aufbewahrt, dieses lässt sich nicht mehr wiederherstellen.",
+    "connectionsUndoRejectedMessage": "Rinne konnte die frühere Fassung nicht zurückschreiben, etwa weil das Element, zu dem sie gehörte, nicht mehr existiert.",
     "homeConnectedApps": "Verbundene Apps",
     "connectionsNamedHolder": "%1$s"
   }

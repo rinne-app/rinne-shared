@@ -2720,7 +2720,16 @@
     "connectionsNotFoundTitle": "Подключение не найдено",
     "connectionsNotFoundMessage": "Его отозвали, возможно, на другом устройстве.",
     "connectionsActivityNotFoundTitle": "Это нельзя отменить",
-    "connectionsActivityNotFoundMessage": "Это изменение больше не хранится или уже отменено.",
+    "connectionsActivityNotFoundMessage": "Изменения хранятся 90 дней; этого уже нет.",
+    "connectionsAlreadyUndoneTitle": "Уже отменено",
+    "connectionsAlreadyUndoneMessage": "Это изменение уже отменили — возможно, в другом окне или на другом устройстве.",
+    "connectionsNotUndoableTitle": "Отмену нельзя отменить",
+    "connectionsNotUndoableMessage": "Эта запись сама является отменой.",
+    "connectionsUndoUnavailableTitle": "Пока нельзя отменить",
+    "connectionsUndoUnavailableMessage": "Изменения элементов этого типа пока нельзя отменить.",
+    "connectionsUndoGoneTitle": "Элемента больше нет",
+    "connectionsUndoGoneMessage": "Удалённые элементы хранятся 30 дней, этот уже нельзя восстановить.",
+    "connectionsUndoRejectedMessage": "Rinne не удалось вернуть прежнюю версию — например, потому что элемента, к которому она относилась, больше нет.",
     "homeConnectedApps": "Подключённые приложения",
     "connectionsNamedHolder": "%1$s"
   }

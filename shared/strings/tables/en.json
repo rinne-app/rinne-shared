@@ -2576,7 +2576,16 @@
     "connectionsNotFoundTitle": "Connection not found",
     "connectionsNotFoundMessage": "It was revoked, maybe on another device.",
     "connectionsActivityNotFoundTitle": "Can't undo this",
-    "connectionsActivityNotFoundMessage": "This change is no longer kept or was already undone.",
+    "connectionsActivityNotFoundMessage": "Changes are kept for 90 days; this one is gone.",
+    "connectionsAlreadyUndoneTitle": "Already undone",
+    "connectionsAlreadyUndoneMessage": "This change was undone before, maybe in another window or on another device.",
+    "connectionsNotUndoableTitle": "Can't undo an undo",
+    "connectionsNotUndoableMessage": "This entry is itself an undo.",
+    "connectionsUndoUnavailableTitle": "Can't undo this yet",
+    "connectionsUndoUnavailableMessage": "Changes to this kind of item can't be undone yet.",
+    "connectionsUndoGoneTitle": "Item no longer exists",
+    "connectionsUndoGoneMessage": "Deleted items are kept for 30 days, so this one can't be restored.",
+    "connectionsUndoRejectedMessage": "Rinne couldn't write the earlier version back, for example because the item it belonged to is gone.",
     "homeConnectedApps": "Connected apps",
     "connectionsNamedHolder": "%1$s"
   }
