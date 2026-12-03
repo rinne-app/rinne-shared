@@ -43,6 +43,9 @@ data class NetworkAttachment(
         /** [ownerType] of a book's cover image (JPEG or PNG, at most `NetworkBooks.MaxCoverSize`). */
         const val OwnerBookCover = "book_cover"
 
+        /** [ownerType] of a book voice note's audio (one per `book_annotation` of kind `voice`). */
+        const val OwnerBookAnnotation = "book_annotation"
+
         /** The largest file the server accepts (offline sync design §8). */
         const val MaxSize = 1L shl 30
     }
