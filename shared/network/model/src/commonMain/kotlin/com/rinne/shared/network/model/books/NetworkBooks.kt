@@ -232,7 +232,13 @@ data class NetworkBookAnnotation(
         const val Highlight = "highlight"
         const val Bookmark = "bookmark"
 
-        val All: List<String> = listOf(Highlight, Bookmark)
+        /**
+         * A voice note at a place (`end` null: the page's) or on a quote (`end` and `text`): its audio is the
+         * attachment with owner type `NetworkAttachment.OwnerBookAnnotation` and this annotation's id.
+         */
+        const val Voice = "voice"
+
+        val All: List<String> = listOf(Highlight, Bookmark, Voice)
     }
 
     object Colors {
