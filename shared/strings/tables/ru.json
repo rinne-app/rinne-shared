@@ -2798,7 +2798,6 @@
     "einkFooterTime": "Осталось времени",
     "einkFooterNone": "Ничего",
     "einkVoiceNote": "Голосовая заметка",
-    "einkVoiceNoteLengthHolder": "Голосовая заметка · %1$s",
     "einkVoiceRecordingHolder": "Запись · заметка на странице %1$d",
     "einkVoicePausedHolder": "Пауза · заметка на странице %1$d",
     "einkVoiceListening": "Прослушивание · с начала",
@@ -2940,6 +2939,11 @@
     "graphNoMatches": "Под фильтры ничего не подходит",
     "einkVoiceSaving": "Сохранение…",
     "einkVoiceNotSaved": "Не сохранено. Нажмите «Готово» ещё раз.",
-    "einkNotePageVoiceHolder": "Страница %1$d · Голосовая заметка · %2$s"
+    "einkNotePageVoiceHolder": "Страница %1$d · Голосовая заметка · %2$s",
+    "booksVoiceNotes": "Голосовые заметки",
+    "booksVoiceNotesEmpty": "Голосовых заметок пока нет",
+    "booksVoiceNotesEmptyHint": "Голосовые заметки записываются в читалке Rinne на e-ink устройстве.",
+    "booksVoiceNoteDeleteMessage": "Запись удалится на всех устройствах.",
+    "booksVoiceNoteGoTo": "Показать в книге"
   }
 }

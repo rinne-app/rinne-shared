@@ -2656,7 +2656,6 @@
     "einkFooterTime": "Time left",
     "einkFooterNone": "None",
     "einkVoiceNote": "Voice note",
-    "einkVoiceNoteLengthHolder": "Voice note · %1$s",
     "einkVoiceRecordingHolder": "Recording · note on page %1$d",
     "einkVoicePausedHolder": "Paused · note on page %1$d",
     "einkVoiceListening": "Listening · from the start",
@@ -2788,6 +2787,11 @@
     "graphNoMatches": "Nothing matches the filters",
     "einkVoiceSaving": "Saving…",
     "einkVoiceNotSaved": "Not saved. Tap Done to try again.",
-    "einkNotePageVoiceHolder": "Page %1$d · Voice note · %2$s"
+    "einkNotePageVoiceHolder": "Page %1$d · Voice note · %2$s",
+    "booksVoiceNotes": "Voice notes",
+    "booksVoiceNotesEmpty": "No voice notes yet",
+    "booksVoiceNotesEmptyHint": "Voice notes are recorded in the Rinne reader on your e-ink device.",
+    "booksVoiceNoteDeleteMessage": "The recording is deleted on every device.",
+    "booksVoiceNoteGoTo": "Show in the book"
   }
 }

@@ -2656,7 +2656,6 @@
     "einkFooterTime": "Restzeit",
     "einkFooterNone": "Nichts",
     "einkVoiceNote": "Sprachnotiz",
-    "einkVoiceNoteLengthHolder": "Sprachnotiz · %1$s",
     "einkVoiceRecordingHolder": "Aufnahme · Notiz auf Seite %1$d",
     "einkVoicePausedHolder": "Pausiert · Notiz auf Seite %1$d",
     "einkVoiceListening": "Wiedergabe · von Anfang an",
@@ -2788,6 +2787,11 @@
     "graphNoMatches": "Nichts passt zu den Filtern",
     "einkVoiceSaving": "Wird gespeichert…",
     "einkVoiceNotSaved": "Nicht gespeichert. Tippe erneut auf Fertig.",
-    "einkNotePageVoiceHolder": "Seite %1$d · Sprachnotiz · %2$s"
+    "einkNotePageVoiceHolder": "Seite %1$d · Sprachnotiz · %2$s",
+    "booksVoiceNotes": "Sprachnotizen",
+    "booksVoiceNotesEmpty": "Noch keine Sprachnotizen",
+    "booksVoiceNotesEmptyHint": "Sprachnotizen nimmst du im Rinne-Reader auf deinem E-Ink-Gerät auf.",
+    "booksVoiceNoteDeleteMessage": "Die Aufnahme wird auf allen Geräten gelöscht.",
+    "booksVoiceNoteGoTo": "Im Buch anzeigen"
   }
 }
