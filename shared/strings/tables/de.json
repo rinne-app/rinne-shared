@@ -2785,6 +2785,9 @@
     "graphUntitled": "Ohne Titel",
     "graphEmpty": "Hier ist noch nichts",
     "graphEmptyText": "Notizen, Aufgaben, Termine, Bücher und Kartensets dieses Bereichs erscheinen hier.",
-    "graphNoMatches": "Nichts passt zu den Filtern"
+    "graphNoMatches": "Nichts passt zu den Filtern",
+    "einkVoiceSaving": "Wird gespeichert…",
+    "einkVoiceNotSaved": "Nicht gespeichert. Tippe erneut auf Fertig.",
+    "einkNotePageVoiceHolder": "Seite %1$d · Sprachnotiz · %2$s"
   }
 }

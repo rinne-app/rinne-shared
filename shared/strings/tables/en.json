@@ -2785,6 +2785,9 @@
     "graphUntitled": "Untitled",
     "graphEmpty": "Nothing here yet",
     "graphEmptyText": "Notes, tasks, events, books and card sets of this scope show up here.",
-    "graphNoMatches": "Nothing matches the filters"
+    "graphNoMatches": "Nothing matches the filters",
+    "einkVoiceSaving": "Saving…",
+    "einkVoiceNotSaved": "Not saved. Tap Done to try again.",
+    "einkNotePageVoiceHolder": "Page %1$d · Voice note · %2$s"
   }
 }
