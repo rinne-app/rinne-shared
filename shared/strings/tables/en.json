@@ -196,6 +196,10 @@
       "one": "%1$d change waiting",
       "other": "%1$d changes waiting"
     },
+    "syncFilesUnsentHolder": {
+      "one": "%1$d file not uploaded",
+      "other": "%1$d files not uploaded"
+    },
     "syncIssuesHolder": {
       "one": "%1$d change needs your attention",
       "other": "%1$d changes need your attention"
