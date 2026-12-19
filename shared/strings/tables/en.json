@@ -2004,6 +2004,25 @@
     "homeBooks": "Books",
     "homeBooksAddFirst": "Add your first book",
     "homeBooksOpen": "Open",
+    "homeGreetingMorning": "Good morning",
+    "homeGreetingAfternoon": "Good afternoon",
+    "homeGreetingEvening": "Good evening",
+    "homeGreetingMorningHolder": "Good morning, %1$s",
+    "homeGreetingAfternoonHolder": "Good afternoon, %1$s",
+    "homeGreetingEveningHolder": "Good evening, %1$s",
+    "homeDayClear": "Your day is clear.",
+    "homeTasksOpenHolder": {
+      "one": "%1$d task open",
+      "other": "%1$d tasks open"
+    },
+    "homeCardsDueHolder": {
+      "one": "%1$d card to practice",
+      "other": "%1$d cards to practice"
+    },
+    "homePinnedTitle": "Pinned",
+    "homeReadingTitle": "Reading",
+    "homeTasksEmpty": "Pin a task folder or a task to keep it here.",
+    "homeAccount": "Account",
     "bookStatusNone": "No status",
     "bookStatusWant": "Want to read",
     "bookStatusReading": "Reading",
