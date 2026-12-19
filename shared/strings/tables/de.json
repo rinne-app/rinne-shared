@@ -196,6 +196,10 @@
       "one": "%1$d Änderung ausstehend",
       "other": "%1$d Änderungen ausstehend"
     },
+    "syncFilesUnsentHolder": {
+      "one": "%1$d Datei nicht hochgeladen",
+      "other": "%1$d Dateien nicht hochgeladen"
+    },
     "syncIssuesHolder": {
       "one": "%1$d Änderung erfordert deine Aufmerksamkeit",
       "other": "%1$d Änderungen erfordern deine Aufmerksamkeit"
