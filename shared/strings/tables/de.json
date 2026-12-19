@@ -2000,6 +2000,25 @@
     "homeBooks": "Bücher",
     "homeBooksAddFirst": "Füge dein erstes Buch hinzu",
     "homeBooksOpen": "Öffnen",
+    "homeGreetingMorning": "Guten Morgen",
+    "homeGreetingAfternoon": "Guten Tag",
+    "homeGreetingEvening": "Guten Abend",
+    "homeGreetingMorningHolder": "Guten Morgen, %1$s",
+    "homeGreetingAfternoonHolder": "Guten Tag, %1$s",
+    "homeGreetingEveningHolder": "Guten Abend, %1$s",
+    "homeDayClear": "Dein Tag ist frei.",
+    "homeTasksOpenHolder": {
+      "one": "%1$d offene Aufgabe",
+      "other": "%1$d offene Aufgaben"
+    },
+    "homeCardsDueHolder": {
+      "one": "%1$d Karte zum Üben",
+      "other": "%1$d Karten zum Üben"
+    },
+    "homePinnedTitle": "Angeheftet",
+    "homeReadingTitle": "Lektüre",
+    "homeTasksEmpty": "Hefte einen Aufgabenordner oder eine Aufgabe an, um sie hier zu sehen.",
+    "homeAccount": "Konto",
     "bookStatusNone": "Kein Status",
     "bookStatusWant": "Will ich lesen",
     "bookStatusReading": "Lese ich",
