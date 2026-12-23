@@ -302,6 +302,10 @@ data class NetworkRecommendedPage(val page: NetworkAgoraItem, val because: Strin
 @Serializable
 data class NetworkChangedPage(val page: NetworkAgoraItem, val version: NetworkPageVersion)
 
+/** `GET encyclopedia/recent`: the last changed first, each page once. */
+@Serializable
+data class NetworkChangedPages(val pages: List<NetworkChangedPage>, val next: String? = null)
+
 @Serializable
 data class NetworkTopicPages(val topic: NetworkAgoraTopicRef, val pages: Int)
 
