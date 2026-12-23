@@ -311,3 +311,7 @@ data class NetworkArticleStat(val item: NetworkAgoraItem, val reads: Int, val re
 /** `GET articles/mine`: what I publish and what is on its way, the latest changed first. */
 @Serializable
 data class NetworkMyArticles(val articles: List<NetworkAgoraItem>, val drafts: List<NetworkArticleDraft>, val shared: List<NetworkSharedDraft> = emptyList())
+
+/** `GET articles/notes/{noteId}`: what a note of mine became in Agora and what is on its way; [requests] are its reviews as its author may see them. */
+@Serializable
+data class NetworkNoteInAgora(val article: NetworkArticle? = null, val draft: NetworkArticleDraft? = null, val requests: List<NetworkReview> = emptyList())
