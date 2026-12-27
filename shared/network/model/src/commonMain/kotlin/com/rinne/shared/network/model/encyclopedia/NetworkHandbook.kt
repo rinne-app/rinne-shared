@@ -53,6 +53,13 @@ data class NetworkNoteSection(val title: String, val about: String = "")
 @Serializable
 data class NetworkPageNotesRequest(val slugs: List<String>)
 
+/**
+ * `POST encyclopedia/find`, answered as `notes` are, with the search that found a page in `asked`: pages that have any of the words, those
+ * with the most first. At most 40 searches; [topic] is an address or an id, [limit] at most 100 pages in all.
+ */
+@Serializable
+data class NetworkFindPagesRequest(val searches: List<String>, val topic: String? = null, val limit: Int = 20)
+
 @Serializable
 data class NetworkPageNotes(val pages: List<NetworkNotedPage>)
 

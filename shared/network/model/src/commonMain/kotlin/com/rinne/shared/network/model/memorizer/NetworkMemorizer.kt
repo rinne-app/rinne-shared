@@ -159,6 +159,8 @@ data class NetworkMemorizerSettings(
     val mixSetsInReviewAll: Boolean? = null,
     val buryRelated: Boolean? = null,
     val postponeDays: Int? = null,
+    /** Where pages of the encyclopedia for the cards are looked for: `handbook/english-grammar`, `topic/history`, `all`. */
+    val pagesFrom: String? = null,
 )
 
 /**
