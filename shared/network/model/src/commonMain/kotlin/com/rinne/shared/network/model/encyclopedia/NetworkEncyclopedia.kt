@@ -134,6 +134,8 @@ data class NetworkPage(
     /** What the reader may do. */
     val mine: NetworkPageMine = NetworkPageMine(),
     val mergedFrom: NetworkMergedFrom? = null,
+    /** Where it stands in the handbooks that have it. */
+    val handbooks: List<NetworkPlaceInHandbook> = emptyList(),
 )
 
 @Serializable
