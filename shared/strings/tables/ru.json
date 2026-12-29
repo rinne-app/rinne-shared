@@ -2886,6 +2886,11 @@
     "graphUntitled": "Без названия",
     "graphEmpty": "Здесь пока ничего нет",
     "graphEmptyText": "Здесь появятся заметки, задачи, события, книги и наборы карточек этой области.",
-    "graphNoMatches": "Под фильтры ничего не подходит"
+    "graphNoMatches": "Под фильтры ничего не подходит",
+    "booksVoiceNotes": "Голосовые заметки",
+    "booksVoiceNotesEmpty": "Голосовых заметок пока нет",
+    "booksVoiceNotesEmptyHint": "Голосовые заметки записываются в читалке Rinne на e-ink устройстве.",
+    "booksVoiceNoteDeleteMessage": "Запись удалится на всех устройствах.",
+    "booksVoiceNoteGoTo": "Показать в книге"
   }
 }

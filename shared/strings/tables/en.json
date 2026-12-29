@@ -2728,6 +2728,11 @@
     "graphUntitled": "Untitled",
     "graphEmpty": "Nothing here yet",
     "graphEmptyText": "Notes, tasks, events, books and card sets of this scope show up here.",
-    "graphNoMatches": "Nothing matches the filters"
+    "graphNoMatches": "Nothing matches the filters",
+    "booksVoiceNotes": "Voice notes",
+    "booksVoiceNotesEmpty": "No voice notes yet",
+    "booksVoiceNotesEmptyHint": "Voice notes are recorded in the Rinne reader on your e-ink device.",
+    "booksVoiceNoteDeleteMessage": "The recording is deleted on every device.",
+    "booksVoiceNoteGoTo": "Show in the book"
   }
 }

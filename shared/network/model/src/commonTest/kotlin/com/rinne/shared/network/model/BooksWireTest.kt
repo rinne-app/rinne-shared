@@ -56,7 +56,7 @@ class BooksWireTest {
         assertEquals(listOf("yellow", "green", "blue", "pink", "orange"), NetworkBookAnnotation.Colors.All)
         assertEquals(listOf("new", "reread", "to_use", "used", "archived"), NetworkBookHighlightStatus.BuiltIn.All)
         assertEquals(listOf("highlight", "underline", "squiggly"), NetworkBookAnnotation.Styles.All)
-        assertEquals(listOf("highlight", "bookmark"), NetworkBookAnnotation.Kinds.All)
+        assertEquals(listOf("highlight", "bookmark", "voice"), NetworkBookAnnotation.Kinds.All)
         assertEquals(200L * 1024 * 1024, NetworkBooks.MaxFileSize)
         assertTrue(NetworkBooks.MaxCoverSize < NetworkBooks.MaxFileSize)
         assertEquals("book", NetworkAttachment.OwnerBook)

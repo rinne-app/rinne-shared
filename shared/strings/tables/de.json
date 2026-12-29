@@ -2728,6 +2728,11 @@
     "graphUntitled": "Ohne Titel",
     "graphEmpty": "Hier ist noch nichts",
     "graphEmptyText": "Notizen, Aufgaben, Termine, Bücher und Kartensets dieses Bereichs erscheinen hier.",
-    "graphNoMatches": "Nichts passt zu den Filtern"
+    "graphNoMatches": "Nichts passt zu den Filtern",
+    "booksVoiceNotes": "Sprachnotizen",
+    "booksVoiceNotesEmpty": "Noch keine Sprachnotizen",
+    "booksVoiceNotesEmptyHint": "Sprachnotizen nimmst du im Rinne-Reader auf deinem E-Ink-Gerät auf.",
+    "booksVoiceNoteDeleteMessage": "Die Aufnahme wird auf allen Geräten gelöscht.",
+    "booksVoiceNoteGoTo": "Im Buch anzeigen"
   }
 }
