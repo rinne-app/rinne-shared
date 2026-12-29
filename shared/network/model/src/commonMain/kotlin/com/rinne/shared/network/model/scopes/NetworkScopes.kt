@@ -11,7 +11,8 @@ import kotlinx.serialization.builtins.serializer
  * A scope the user made, as synced: what the apps show while it is active and in which language.
  * Writable fields: `name`, `description`, `language` (a language tag, `null` = the app's), `items`
  * (what it includes), `schedule` (when it switches on by itself, `null` = never set), `showInGlobal`,
- * `noteFolderId` (where notes made in it go). Global and the personal scope are built into the apps,
+ * `noteFolderId` (where notes made in it go) and `topicIds` (the Agora topics its feed is cut by, at most
+ * [MaxTopics]; none = the whole feed: `GET /api/v1/agora/feed?topics=`). Global and the personal scope are built into the apps,
  * not synced.
  */
 @Serializable
@@ -26,9 +27,11 @@ data class NetworkScope(
     val schedule: NetworkScopeSchedule? = null,
     val showInGlobal: Boolean = true,
     val noteFolderId: String? = null,
+    val topicIds: List<String> = emptyList(),
 ) {
     companion object {
         const val SyncType = "scope"
+        const val MaxTopics = 100
     }
 
     /** The writable fields: the keys of push `fields`. */
@@ -40,8 +43,9 @@ data class NetworkScope(
         val Schedule = SyncField("schedule", NetworkScopeSchedule.serializer().nullable)
         val ShowInGlobal = SyncField("showInGlobal", Boolean.serializer())
         val NoteFolderId = SyncField("noteFolderId", String.serializer().nullable)
+        val TopicIds = SyncField("topicIds", ListSerializer(String.serializer()))
 
-        val All: List<SyncField<*>> = listOf(Name, Description, Language, Items, Schedule, ShowInGlobal, NoteFolderId)
+        val All: List<SyncField<*>> = listOf(Name, Description, Language, Items, Schedule, ShowInGlobal, NoteFolderId, TopicIds)
     }
 }
 
