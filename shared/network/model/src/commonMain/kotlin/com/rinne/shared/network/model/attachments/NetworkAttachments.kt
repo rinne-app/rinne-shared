@@ -46,6 +46,12 @@ data class NetworkAttachment(
         /** [ownerType] of a book voice note's audio (one per `book_annotation` of kind `voice`). */
         const val OwnerBookAnnotation = "book_annotation"
 
+        /**
+         * [ownerType] of a task's file. The task must be there: push it before its files. The server deletes
+         * the files with the task, so a device needn't.
+         */
+        const val OwnerTask = "task"
+
         /** The largest file the server accepts (offline sync design §8). */
         const val MaxSize = 1L shl 30
     }
@@ -91,6 +97,9 @@ data class NetworkAttachmentConfirmation(
 /** Error codes of the attachment endpoints. */
 object AttachmentErrorCodes {
     const val NotFound = "attachments.not_found"
+
+    /** In a push: the task it is a file of isn't in the space, or was deleted. */
+    const val OwnerNotFound = "attachments.owner_not_found"
 
     /** Confirmed before the object was stored, or the stored object differs from the declared size. */
     const val NotUploaded = "attachments.not_uploaded"

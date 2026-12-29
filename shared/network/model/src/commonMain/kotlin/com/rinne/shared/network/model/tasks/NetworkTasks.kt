@@ -15,7 +15,9 @@ import kotlinx.serialization.builtins.serializer
  * order: a key compared as text, `null` = never arranged), `onHome` (pinned to Home), `noteIds` (the
  * notes attached to it), `priority` (one of [Priorities], `null` = none), `doneAt` (when it reached a
  * status that counts as done), `archivedAt` (when it was archived; `null` = not archived) and
- * `blockedBy` (the tasks it waits for; unknown ids are ignored). Deleting a task deletes its sub-tasks.
+ * `blockedBy` (the tasks it waits for; unknown ids are ignored) and `remindAt` (the moment the apps remind
+ * of it; `null` = no reminder). Deleting a task deletes its sub-tasks and the files of all of them
+ * (attachments of owner type `NetworkAttachment.OwnerTask`).
  */
 @Serializable
 data class NetworkTask(
@@ -36,6 +38,7 @@ data class NetworkTask(
     val doneAt: RinneTimestamp? = null,
     val archivedAt: RinneTimestamp? = null,
     val blockedBy: List<String> = emptyList(),
+    val remindAt: RinneTimestamp? = null,
 ) {
     companion object {
         const val SyncType = "task"
@@ -69,9 +72,13 @@ data class NetworkTask(
         val DoneAt = SyncField("doneAt", RinneTimestamp.serializer().nullable)
         val ArchivedAt = SyncField("archivedAt", RinneTimestamp.serializer().nullable)
         val BlockedBy = SyncField("blockedBy", ListSerializer(String.serializer()))
+        val RemindAt = SyncField("remindAt", RinneTimestamp.serializer().nullable)
 
         val All: List<SyncField<*>> =
-            listOf(Title, Description, FolderId, ParentId, Status, Position, OnHome, NoteIds, References, DueDate, Priority, DoneAt, ArchivedAt, BlockedBy)
+            listOf(
+                Title, Description, FolderId, ParentId, Status, Position, OnHome, NoteIds, References, DueDate, Priority,
+                DoneAt, ArchivedAt, BlockedBy, RemindAt,
+            )
     }
 }
 
