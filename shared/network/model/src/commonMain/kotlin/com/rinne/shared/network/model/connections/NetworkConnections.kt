@@ -1,5 +1,7 @@
 package com.rinne.shared.network.model.connections
 
+import com.rinne.libraries.date.time.core.RinneDate
+import com.rinne.libraries.date.time.core.RinneDateIsoSerializer
 import com.rinne.libraries.date.time.core.RinneTimestamp
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -27,6 +29,8 @@ enum class ConnectionKind {
  * @property lastUsedAt the last `/mcp` request (updated at most once a minute); `null` = never used.
  * @property expiresAt when a token connection's token stops working (`null`: it doesn't expire, or an
  * OAuth connection, whose tokens are refreshed).
+ * @property usage what the app has used in the last [NetworkConnectionUsage.DefaultDays] days, today
+ * included; `null` from a server that doesn't count it.
  */
 @Serializable
 data class NetworkConnection(
@@ -37,6 +41,22 @@ data class NetworkConnection(
     val lastUsedAt: RinneTimestamp? = null,
     val access: ConnectionAccess,
     val expiresAt: RinneTimestamp? = null,
+    val usage: NetworkUsageSum? = null,
+)
+
+/**
+ * How much an app has used. The tokens are an **estimate**: the server counts the text of what it
+ * answered and was sent (about four bytes a token), it doesn't know the app's own tokenizer, nor
+ * what the app really put before its model.
+ *
+ * @property tokensRead about how many tokens the app received.
+ * @property tokensWritten about how many tokens the app sent.
+ */
+@Serializable
+data class NetworkUsageSum(
+    val calls: Long,
+    val tokensRead: Long,
+    val tokensWritten: Long,
 )
 
 /** `GET /api/v1/connections` — newest first. */
@@ -126,6 +146,54 @@ data class NetworkConnectionActivity(
 data class NetworkConnectionActivityPage(
     val entries: List<NetworkConnectionActivity>,
     val cursor: String? = null,
+)
+
+/**
+ * `GET /api/v1/connections/{id}/usage?from=&to=` — what the app has used from day [from] to day [to],
+ * both included, by day and by tool. Days are UTC days (`2026-12-29`); without the parameters, the
+ * last [DefaultDays] days; at most [MaxDays]. Usage is kept for a year.
+ *
+ * @property estimated always `true`: the tokens are an estimate, see [NetworkUsageSum].
+ * @property days the days with any use, oldest first, each with its tools.
+ * @property tools the same by tool over the whole time, the most tokens first.
+ */
+@Serializable
+data class NetworkConnectionUsage(
+    val connectionId: String,
+    @Serializable(with = RinneDateIsoSerializer::class) val from: RinneDate,
+    @Serializable(with = RinneDateIsoSerializer::class) val to: RinneDate,
+    val estimated: Boolean = true,
+    val total: NetworkUsageSum,
+    val days: List<NetworkUsageDay> = emptyList(),
+    val tools: List<NetworkToolUsage> = emptyList(),
+) {
+    companion object {
+        const val DefaultDays = 30
+        const val MaxDays = 366
+
+        /** The name under which reading the list of tools is counted: its descriptions are tokens too. */
+        const val ToolsList = "tools/list"
+
+        /** The name under which calls of tools that don't exist are counted. */
+        const val UnknownTool = "unknown"
+    }
+}
+
+/** One day of [NetworkConnectionUsage], its sum and its tools, the most tokens first. */
+@Serializable
+data class NetworkUsageDay(
+    @Serializable(with = RinneDateIsoSerializer::class) val day: RinneDate,
+    val total: NetworkUsageSum,
+    val tools: List<NetworkToolUsage>,
+)
+
+/** What one [tool] (`note_get`, or [NetworkConnectionUsage.ToolsList]) has used. */
+@Serializable
+data class NetworkToolUsage(
+    val tool: String,
+    val calls: Long,
+    val tokensRead: Long,
+    val tokensWritten: Long,
 )
 
 /**

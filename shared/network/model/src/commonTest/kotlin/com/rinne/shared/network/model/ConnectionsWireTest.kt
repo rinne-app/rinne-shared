@@ -1,5 +1,6 @@
 package com.rinne.shared.network.model
 
+import com.rinne.libraries.date.time.core.toIsoString
 import com.rinne.shared.network.model.connections.AccessLevel
 import com.rinne.shared.network.model.connections.AccessType
 import com.rinne.shared.network.model.connections.ActivityAction
@@ -7,8 +8,10 @@ import com.rinne.shared.network.model.connections.ConnectionAccess
 import com.rinne.shared.network.model.connections.ConnectionKind
 import com.rinne.shared.network.model.connections.NetworkConnection
 import com.rinne.shared.network.model.connections.NetworkConnectionActivityPage
+import com.rinne.shared.network.model.connections.NetworkConnectionUsage
 import com.rinne.shared.network.model.connections.NetworkUndoConflict
 import com.rinne.shared.network.model.connections.NetworkUndoConflictChange
+import com.rinne.shared.network.model.connections.NetworkUsageSum
 import com.rinne.shared.network.model.connections.TypeAccess
 import com.rinne.shared.network.model.error.NetworkApiError
 import com.rinne.shared.network.model.notes.NetworkNote
@@ -168,5 +171,19 @@ class ConnectionsWireTest {
 
         assertEquals(NetworkUndoConflict.Code, json.decodeFromString(NetworkApiError.serializer(), wire).code)
         assertEquals(conflict, json.decodeFromString(NetworkUndoConflict.serializer(), wire))
+    }
+
+    @Test
+    fun `usage names its days as dates and an older server's connection has none`() {
+        val usage = json.decodeFromString<NetworkConnectionUsage>(
+            """{"connectionId":"c","from":"2026-12-01","to":"2026-12-29","total":{"calls":2,"tokensRead":30,"tokensWritten":4},""" +
+                """"days":[{"day":"2026-12-29","total":{"calls":2,"tokensRead":30,"tokensWritten":4},"tools":[]}]}""",
+        )
+        assertEquals("2026-12-29", usage.days.single().day.toIsoString())
+        assertEquals(NetworkUsageSum(2, 30, 4), usage.total)
+        assertTrue(usage.estimated)
+
+        val old = """{"id":"c","name":"Claude","kind":"pat","createdAt":"2026-12-29T00:00:00Z","access":{}}"""
+        assertNull(json.decodeFromString<NetworkConnection>(old).usage)
     }
 }
